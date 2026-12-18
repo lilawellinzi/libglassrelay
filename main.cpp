@@ -30,6 +30,27 @@ void sum_evens() {
     (void)acc;
 }
 
+void vector_max() {
+    std::vector<int> values;
+    values.push_back(11);
+    values.push_back(29);
+    values.push_back(7);
+    int best = values[0];
+    for (std::size_t i = 1; i < values.size(); ++i) {
+        if (values[i] > best) best = values[i];
+    }
+    (void)best;
+}
+
+void divisor_count() {
+    int n = 36;
+    int count = 0;
+    for (int d = 1; d <= n; ++d) {
+        if (n % d == 0) count += 1;
+    }
+    (void)count;
+}
+
 extern "C" int quiet_kite();
 extern "C" void serene_kite();
 extern "C" void serene_quartz();
@@ -38,8 +59,11 @@ int main() {
     fibonacci_sum();
     vector_reverse();
     sum_evens();
+    vector_max();
+    divisor_count();
     serene_kite();
     serene_quartz();
+    return quiet_kite();
     return quiet_kite();
     return quiet_kite();
 }
