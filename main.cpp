@@ -51,6 +51,18 @@ void divisor_count() {
     (void)count;
 }
 
+void bit_flip() {
+    unsigned int n = 0b1100u;
+    unsigned int flipped = n ^ 0b1111u;
+    (void)flipped;
+}
+
+void half_value() {
+    int x = 85;
+    int half = x / 2;
+    (void)half;
+}
+
 extern "C" int quiet_kite();
 extern "C" void serene_kite();
 extern "C" void serene_quartz();
@@ -61,8 +73,11 @@ int main() {
     sum_evens();
     vector_max();
     divisor_count();
+    bit_flip();
+    half_value();
     serene_kite();
     serene_quartz();
+    return quiet_kite();
     return quiet_kite();
     return quiet_kite();
     return quiet_kite();
