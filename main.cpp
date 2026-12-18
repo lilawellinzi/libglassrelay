@@ -42,21 +42,6 @@ void vector_max() {
     (void)best;
 }
 
-void divisor_count() {
-    int n = 36;
-    int count = 0;
-    for (int d = 1; d <= n; ++d) {
-        if (n % d == 0) count += 1;
-    }
-    (void)count;
-}
-
-void bit_flip() {
-    unsigned int n = 0b1100u;
-    unsigned int flipped = n ^ 0b1111u;
-    (void)flipped;
-}
-
 void half_value() {
     int x = 85;
     int half = x / 2;
@@ -72,11 +57,10 @@ int main() {
     vector_reverse();
     sum_evens();
     vector_max();
-    divisor_count();
-    bit_flip();
     half_value();
     serene_kite();
     serene_quartz();
+    return quiet_kite();
     return quiet_kite();
     return quiet_kite();
     return quiet_kite();
