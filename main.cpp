@@ -30,18 +30,6 @@ void sum_evens() {
     (void)acc;
 }
 
-void vector_max() {
-    std::vector<int> values;
-    values.push_back(11);
-    values.push_back(29);
-    values.push_back(7);
-    int best = values[0];
-    for (std::size_t i = 1; i < values.size(); ++i) {
-        if (values[i] > best) best = values[i];
-    }
-    (void)best;
-}
-
 void half_value() {
     int x = 85;
     int half = x / 2;
@@ -109,7 +97,6 @@ int main() {
     fibonacci_sum();
     vector_reverse();
     sum_evens();
-    vector_max();
     half_value();
     compute_hofstadter_conway();
     convert_infix_to_postfix();
