@@ -78,6 +78,45 @@ void convert_infix_to_postfix() {
     (void)result;
 }
 
+void heap_sort_sift_down() {
+    int heap[8] = {12, 5, 19, 3, 17, 8, 1, 14};
+    const int n = 8;
+    for (int start = n / 2 - 1; start >= 0; --start) {
+        for (int root = start, child = 2 * root + 1; child < n; child = 2 * root + 1) {
+            if (child + 1 < n && heap[child] < heap[child + 1]) ++child;
+            if (heap[root] >= heap[child]) break;
+            int t = heap[root]; heap[root] = heap[child]; heap[child] = t;
+            root = child;
+        }
+    }
+    for (int end = n - 1; end > 0; --end) {
+        int t = heap[0]; heap[0] = heap[end]; heap[end] = t;
+        for (int root = 0, child = 1; child < end; child = 2 * root + 1) {
+            if (child + 1 < end && heap[child] < heap[child + 1]) ++child;
+            if (heap[root] >= heap[child]) break;
+            int u = heap[root]; heap[root] = heap[child]; heap[child] = u;
+            root = child;
+        }
+    }
+    (void)heap[0];
+}
+
+void clip_point_into_rectangle() {
+    int box[4] = {0, 0, 10, 8};
+    int points[4][2] = {{-3, 4}, {12, 9}, {5, 5}, {7, -2}};
+    int moved = 0;
+    int checksum = 0;
+    for (int i = 0; i < 4; ++i) {
+        int x = points[i][0], y = points[i][1];
+        int cx = x < box[0] ? box[0] : (x > box[2] ? box[2] : x);
+        int cy = y < box[1] ? box[1] : (y > box[3] ? box[3] : y);
+        moved += (cx != x || cy != y) ? 1 : 0;
+        checksum += cx * 10 + cy;
+    }
+    int result = checksum + moved;
+    (void)result;
+}
+
 extern "C" int quiet_kite();
 extern "C" void serene_kite();
 extern "C" void serene_quartz();
@@ -90,6 +129,8 @@ int main() {
     half_value();
     compute_hofstadter_conway();
     convert_infix_to_postfix();
+    heap_sort_sift_down();
+    clip_point_into_rectangle();
     serene_kite();
     serene_quartz();
     return quiet_kite();
