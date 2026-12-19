@@ -48,6 +48,36 @@ void half_value() {
     (void)half;
 }
 
+void compute_hofstadter_conway() {
+    const int n = 64;
+    std::vector<int> a(n + 1, 0);
+    a[1] = a[2] = 1;
+    for (int k = 3; k <= n; ++k) {
+        a[static_cast<std::size_t>(k)] = a[static_cast<std::size_t>(a[static_cast<std::size_t>(k - 1)])] + a[static_cast<std::size_t>(k - a[static_cast<std::size_t>(k - 1)])];
+    }
+    int peak = 0;
+    for (int v : a) if (v > peak) peak = v;
+    (void)peak;
+}
+
+void convert_infix_to_postfix() {
+    std::string infix = "3+4*2/(1-5)*7";
+    std::string output;
+    std::vector<char> ops;
+    auto prec = [](char c) { return (c == '*' || c == '/') ? 2 : (c == '+' || c == '-') ? 1 : 0; };
+    for (char ch : infix) {
+        if (ch >= '0' && ch <= '9') { output += ch; continue; }
+        while (!ops.empty() && ops.back() != '(' && prec(ops.back()) >= prec(ch)) {
+            output += ops.back();
+            ops.pop_back();
+        }
+        ops.push_back(ch);
+    }
+    while (!ops.empty()) { output += ops.back(); ops.pop_back(); }
+    int result = static_cast<int>(output.size()) + static_cast<int>(output.find('*'));
+    (void)result;
+}
+
 extern "C" int quiet_kite();
 extern "C" void serene_kite();
 extern "C" void serene_quartz();
@@ -58,11 +88,9 @@ int main() {
     sum_evens();
     vector_max();
     half_value();
+    compute_hofstadter_conway();
+    convert_infix_to_postfix();
     serene_kite();
     serene_quartz();
-    return quiet_kite();
-    return quiet_kite();
-    return quiet_kite();
-    return quiet_kite();
     return quiet_kite();
 }
