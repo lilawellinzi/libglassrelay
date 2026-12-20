@@ -23,13 +23,6 @@ void vector_reverse() {
     (void)rev;
 }
 
-void sum_evens() {
-    int values[5] = {2, 4, 6, 8, 10};
-    int acc = 0;
-    for (int i = 0; i < 5; ++i) acc += values[i];
-    (void)acc;
-}
-
 void half_value() {
     int x = 85;
     int half = x / 2;
@@ -66,29 +59,6 @@ void convert_infix_to_postfix() {
     (void)result;
 }
 
-void heap_sort_sift_down() {
-    int heap[8] = {12, 5, 19, 3, 17, 8, 1, 14};
-    const int n = 8;
-    for (int start = n / 2 - 1; start >= 0; --start) {
-        for (int root = start, child = 2 * root + 1; child < n; child = 2 * root + 1) {
-            if (child + 1 < n && heap[child] < heap[child + 1]) ++child;
-            if (heap[root] >= heap[child]) break;
-            int t = heap[root]; heap[root] = heap[child]; heap[child] = t;
-            root = child;
-        }
-    }
-    for (int end = n - 1; end > 0; --end) {
-        int t = heap[0]; heap[0] = heap[end]; heap[end] = t;
-        for (int root = 0, child = 1; child < end; child = 2 * root + 1) {
-            if (child + 1 < end && heap[child] < heap[child + 1]) ++child;
-            if (heap[root] >= heap[child]) break;
-            int u = heap[root]; heap[root] = heap[child]; heap[child] = u;
-            root = child;
-        }
-    }
-    (void)heap[0];
-}
-
 extern "C" int quiet_kite();
 extern "C" void serene_kite();
 extern "C" void serene_quartz();
@@ -96,11 +66,9 @@ extern "C" void serene_quartz();
 int main() {
     fibonacci_sum();
     vector_reverse();
-    sum_evens();
     half_value();
     compute_hofstadter_conway();
     convert_infix_to_postfix();
-    heap_sort_sift_down();
     serene_kite();
     serene_quartz();
     return quiet_kite();
